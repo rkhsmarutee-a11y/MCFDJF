@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marutee — Automotive · Mechanical · CFD Engineering</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Inter',Arial,sans-serif;background:#f0f4f8;color:#1a1a1a;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:14px;}
+
+.page{width:230mm;margin:0 auto;background:#fff;box-shadow:0 4px 40px rgba(0,0,0,.15);}
+
+/* ── HERO ── */
+.hero{background:#000;padding:24px 36px 22px;position:relative;overflow:hidden;}
+.hero::before{display:none;}
+.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;}
+.brand-block .brand{font-size:38px;font-weight:900;color:#E8630A;letter-spacing:3px;}
+.brand-block .sub{font-size:12px;letter-spacing:1.5px;color:#AAC4E0;margin-top:4px;}
+.hero-divider{width:3px;height:56px;background:#E8630A;margin:0 20px;flex-shrink:0;}
+.hero-title{flex:1;}
+.hero-title h1{font-size:17px;font-weight:800;color:#fff;line-height:1.3;white-space:nowrap;}
+.hero-title p{font-size:13px;color:#AAC4E0;margin-top:5px;}
+.stats{display:flex;gap:24px;margin-left:auto;flex-shrink:0;}
+.stat{text-align:center;}
+.stat .val{font-size:30px;font-weight:900;color:#E8630A;display:block;}
+.stat .lbl{font-size:11px;color:#AAC4E0;display:block;white-space:nowrap;}
+.stat-div{width:1px;background:rgba(255,255,255,.15);}
+
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;}
+.pill{background:rgba(46,92,138,.90);color:#fff;border:1px solid rgba(232,99,10,.4);border-radius:20px;padding:6px 15px;font-size:12px;font-weight:600;white-space:nowrap;}
+
+.trusted{margin-top:14px;padding-top:12px;border-top:1px solid rgba(255,255,255,.15);font-size:12px;color:#AAC4E0;}
+.trusted span{color:#E8630A;font-weight:700;margin-right:8px;}
+
+.section-label{background:#E8630A;color:#fff;font-size:12px;font-weight:700;letter-spacing:1.5px;padding:8px 36px;text-transform:uppercase;}
+
+/* ── CAPABILITY CARDS ── */
+.cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:12px 16px;}
+.card{border-radius:7px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,.09);}
+.card-hdr{padding:10px 12px 8px;}
+.card-hdr.orange{background:#E8630A;}
+.card-hdr.navy{background:#1F3864;}
+.card-hdr.blue{background:#2E5C8A;}
+.card-hdr h3{font-size:13px;font-weight:800;color:#fff;line-height:1.3;}
+.card-hdr p{font-size:11px;color:rgba(255,255,255,.72);margin-top:2px;font-style:italic;}
+.card-body{background:#F5F6F8;padding:10px 12px 11px;}
+.card-body ul{list-style:none;padding:0;}
+.card-body ul li{font-size:12px;color:#3a3a3a;padding:3px 0 3px 14px;position:relative;line-height:1.5;}
+.card-body ul li::before{content:'▸';position:absolute;left:0;color:#E8630A;font-size:11px;}
+
+/* ── PAGE 1 FOOTER ── */
+.p1-footer{background:#1F3864;padding:10px 36px;display:flex;justify-content:space-between;align-items:center;}
+.p1-footer .contact{font-size:11px;color:#AAC4E0;}
+.p1-footer .contact strong{color:#fff;}
+.p1-footer .copy{font-size:10px;color:#4A6A8A;}
+
+/* ══════════ PAGE 2 ══════════ */
+.page2-hdr{background:#1F3864;padding:12px 36px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid #E8630A;}
+.page2-hdr .brand2{font-size:24px;font-weight:900;color:#E8630A;letter-spacing:2px;}
+.page2-hdr .title2{font-size:13px;color:#AAC4E0;margin-left:14px;}
+.page2-hdr .tagline{font-size:12px;color:#E8630A;font-style:italic;font-weight:600;}
+
+.p2-body{padding:14px 18px;}
+
+.sec-title{font-size:13px;font-weight:800;color:#1F3864;text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;}
+.orange-line{height:2px;background:linear-gradient(90deg,#E8630A,transparent);margin-bottom:12px;border-radius:1px;}
+
+/* ── CFD PILLARS ── */
+.pillars{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px;}
+.pillar{background:#1F3864;border-radius:7px;overflow:hidden;text-align:center;}
+.pillar-top{background:#E8630A;padding:7px 5px 6px;font-size:11px;font-weight:800;color:#fff;line-height:1.35;}
+.pillar-body{padding:9px 7px;font-size:10px;color:#AAC4E0;line-height:1.5;}
+
+/* ── TOOLS ── */
+.tools-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;}
+.tool-tag{background:#FFF2E0;border:1px solid #E8630A;color:#1F3864;border-radius:4px;padding:5px 12px;font-size:11px;font-weight:600;white-space:nowrap;}
+
+/* ── TWO COL ── */
+.two-col{display:grid;grid-template-columns:55% 43%;gap:14px;margin-bottom:14px;}
+
+/* ── CASE STUDIES ── */
+.case{background:#F8F9FB;border-radius:7px;border-left:4px solid #E8630A;padding:10px 13px 11px;margin-bottom:8px;position:relative;}
+.case-header{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:5px;}
+.case-title{font-size:13px;font-weight:800;color:#1F3864;line-height:1.3;}
+.case-tag{background:#E8630A;color:#fff;font-size:10px;font-weight:700;border-radius:10px;padding:3px 10px;white-space:nowrap;flex-shrink:0;margin-left:8px;margin-top:1px;}
+.case-section-label{font-size:10px;font-weight:700;color:#E8630A;text-transform:uppercase;letter-spacing:0.8px;margin-top:7px;margin-bottom:3px;}
+.case-challenge{font-size:12px;color:#444;line-height:1.55;}
+.case-scope{list-style:none;padding:0;margin:0;}
+.case-scope li{font-size:11px;color:#555;padding:2px 0 2px 14px;position:relative;line-height:1.45;}
+.case-scope li::before{content:'→';position:absolute;left:0;color:#E8630A;font-size:11px;}
+.case-deliverables{font-size:11px;color:#1F3864;font-weight:600;line-height:1.5;}
+.case-divider{height:1px;background:#E0E4EA;margin:6px 0;}
+
+/* ── WHY MARUTEE ── */
+.why-card{background:#EBF3FB;border-radius:6px;border-left:3px solid #1F3864;padding:8px 11px 9px;margin-bottom:7px;}
+.why-title{font-size:13px;font-weight:700;color:#1F3864;}
+.why-desc{font-size:12px;color:#555;margin-top:3px;line-height:1.5;}
+
+/* ── ENGAGEMENT ── */
+.eng-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;}
+.eng-card{border-radius:7px;overflow:hidden;box-shadow:0 2px 7px rgba(0,0,0,.08);}
+.eng-hdr{padding:10px 13px;font-size:13px;font-weight:800;color:#fff;}
+.eng-hdr.orange{background:#E8630A;}
+.eng-hdr.blue{background:#2E5C8A;}
+.eng-body{background:#F5F6F8;padding:10px 13px 11px;font-size:12px;color:#555;line-height:1.55;}
+
+/* ── INDUSTRIES ── */
+.ind-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.ind-tag{background:#1F3864;color:#fff;border-radius:4px;padding:5px 13px;font-size:12px;font-weight:600;}
+
+/* ── PAGE 2 FOOTER ── */
+.p2-footer{background:#1F3864;padding:12px 36px;border-top:2px solid #E8630A;}
+.p2-footer .cta{font-size:16px;font-weight:800;color:#E8630A;margin-bottom:4px;}
+.p2-footer .cta-sub{font-size:12px;color:#AAC4E0;margin-bottom:9px;}
+.p2-footer .contact-line{font-size:13px;font-weight:700;color:#fff;}
+.p2-footer .locs{font-size:12px;color:#4A6A8A;margin-top:5px;}
+
+@media print{
+  body{background:#fff;}
+  .page{box-shadow:none;width:100%;}
+  .page-break{page-break-before:always;}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════ PAGE 1 ═══════════════════ -->
+<div class="page">
+
+  <div class="hero">
+    <div class="hero-top">
+      <div class="brand-block">
+        <div class="brand">MARUTEE</div>
+        <div class="sub">HUMAN INSPIRED ENGINEERING</div>
+      </div>
+      <div class="hero-divider"></div>
+      <div class="hero-title">
+        <h1>Automotive · Mechanical Design · CFD Engineering</h1>
+        <p>End-to-End Engineering Services for Global OEMs &amp; Tier-1 Suppliers</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><span class="val">250+</span><span class="lbl">Engineers</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="val">15+</span><span class="lbl">Years</span></div>
+        <div class="stat-div"></div>
+        <div class="stat"><span class="val">6+</span><span class="lbl">Industries</span></div>
+      </div>
+    </div>
+    <div class="pills">
+      <span class="pill">E-Motor &amp; Drivetrain</span>
+      <span class="pill">Embedded Software &amp; Firmware</span>
+      <span class="pill">CFD &amp; Thermal Analysis</span>
+      <span class="pill">Structural Simulation</span>
+      <span class="pill">Mechanical &amp; Enclosure Design</span>
+      <span class="pill">PLM · NPI · Testing</span>
+      <span class="pill">Jigs, Fixtures &amp; BIW Engineering</span>
+    </div>
+    <div class="trusted">
+      <span>TRUSTED BY</span>
+      SEG Automotive &nbsp;·&nbsp; Hyundai &nbsp;·&nbsp; Toyota &nbsp;·&nbsp; RESRG Automotive &nbsp;·&nbsp; Autoliv
+    </div>
+  </div>
+
+  <div class="section-label">What We Bring to Your Programme</div>
+
+  <div class="cards-grid">
+
+    <div class="card">
+      <div class="card-hdr orange">
+        <h3>Embedded Software &amp; Firmware</h3>
+        <p>Automotive-grade embedded engineering</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Firmware development — FOC &amp; DCU algorithms</li>
+        <li>CAN / AUTOSAR stack implementation</li>
+        <li>Bootloader &amp; MCU programming</li>
+        <li>Software integration &amp; validation</li>
+        <li>Motor control — BLDC / PMSM platforms</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr navy">
+        <h3>Mechanical / Product Design</h3>
+        <p>Full-cycle mechanical engineering</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>CAD design — NX, CATIA, SolidWorks</li>
+        <li>E-motor component &amp; housing design</li>
+        <li>Enclosure design: IP53–IP67, EMI/EMC</li>
+        <li>Jigs, fixtures &amp; SPM design</li>
+        <li>BOM, PLM, DFMA, tolerance stack-up</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr blue">
+        <h3>CFD &amp; Thermal Analysis</h3>
+        <p>Simulation-driven design decisions</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Conjugate heat transfer (CHT)</li>
+        <li>Battery pack &amp; BTMS thermal CFD</li>
+        <li>Electronics cooling — PCB, ECU, heatsinks</li>
+        <li>Volume of Fluid — potting &amp; void detection</li>
+        <li>Phase change &amp; refrigerant loop analysis</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr orange">
+        <h3>Testing / Validation / Quality</h3>
+        <p>Hardware + software validation</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>DVP planning &amp; execution</li>
+        <li>Vehicle &amp; bench-level testing</li>
+        <li>Functional safety — ISO 26262</li>
+        <li>Software testing — manual &amp; automation</li>
+        <li>Reliability studies &amp; FMEA support</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr navy">
+        <h3>Change Mgmt / PLM + ECR</h3>
+        <p>Engineering lifecycle management</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Engineering Change Requests (ECR)</li>
+        <li>BOM lifecycle &amp; variant management</li>
+        <li>SAP + Teamcenter workflows</li>
+        <li>DFMEA &amp; DVP revision management</li>
+        <li>Global multi-site coordination</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr blue">
+        <h3>Structural &amp; FEA Simulation</h3>
+        <p>Durability &amp; structural engineering</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Shock, vibration &amp; drop analysis — ANSYS</li>
+        <li>Wind &amp; snow load calculations</li>
+        <li>Fatigue &amp; durability studies</li>
+        <li>Mounting &amp; bracket structural analysis</li>
+        <li>DFM-linked simulation reports</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr orange">
+        <h3>Manufacturing / Prototyping</h3>
+        <p>From concept to first prototype</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Motor assembly &amp; teardown</li>
+        <li>Proto builds &amp; validation support</li>
+        <li>HPDC, sheet metal, plastic injection</li>
+        <li>Mould design through to production</li>
+        <li>Supplier development &amp; qualification</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr navy">
+        <h3>Project Management / NPI</h3>
+        <p>Programme execution expertise</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>NPI planning &amp; customer coordination</li>
+        <li>Cost, timeline &amp; risk management</li>
+        <li>Gate review &amp; milestone tracking</li>
+        <li>Localisation engineering support</li>
+        <li>Onsite deputation available globally</li>
+      </ul></div>
+    </div>
+
+    <div class="card">
+      <div class="card-hdr blue">
+        <h3>E-Motor &amp; Drivetrain R&amp;D</h3>
+        <p>Electrification engineering depth</p>
+      </div>
+      <div class="card-body"><ul>
+        <li>Rotor, stator &amp; winding design</li>
+        <li>Thermal management for e-drives</li>
+        <li>Hub motor &amp; mid-mount motor design</li>
+        <li>High-voltage system integration (EV/HEV)</li>
+        <li>Drivetrain bearing &amp; NVH support</li>
+      </ul></div>
+    </div>
+
+    <!-- ── JIGS & FIXTURES — full-width featured card ── -->
+    <div class="card" style="grid-column:1/-1;">
+      <div class="card-hdr navy" style="display:flex;align-items:flex-start;justify-content:space-between;gap:20px;">
+        <div>
+          <h3 style="font-size:15px;">Jigs, Fixtures &amp; BIW Line Engineering</h3>
+          <p>End-to-end Body-in-White fixture design, process planning &amp; robotic simulation</p>
+        </div>
+        <div style="display:flex;gap:7px;flex-shrink:0;flex-wrap:wrap;align-items:center;">
+          <span style="background:rgba(255,255,255,.15);color:#fff;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;">Catia V5</span>
+          <span style="background:rgba(255,255,255,.15);color:#fff;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;">UG NX</span>
+          <span style="background:rgba(255,255,255,.15);color:#fff;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;">FIDES</span>
+          <span style="background:rgba(255,255,255,.15);color:#fff;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;">RobCAD</span>
+          <span style="background:rgba(255,255,255,.15);color:#fff;border-radius:4px;padding:3px 10px;font-size:11px;font-weight:600;">Delmia</span>
+        </div>
+      </div>
+      <div class="card-body" style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 20px;">
+        <ul>
+          <li>BIW fixture design — 2D/3D/BOM (Catia V5 / UG NX / FIDES)</li>
+          <li>Geometric &amp; re-spot stations — spot &amp; arc welding</li>
+          <li>Checking fixtures &amp; pre-production fixtures</li>
+        </ul>
+        <ul>
+          <li>Material handling grippers &amp; end effectors with dock &amp; lock</li>
+          <li>Conveyor pallets, loading &amp; passing tables</li>
+          <li>Pedestal, stud welding &amp; gluing stands</li>
+        </ul>
+        <ul>
+          <li>Robotic simulation &amp; OLP — RobCAD / Delmia / PS</li>
+          <li>Pneumatic circuit diagrams, shim &amp; clamp plans</li>
+          <li>2D manufacturing drawings with GD&amp;T (DXF / PDF / IGES)</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="p1-footer">
+    <div class="contact">
+      <strong>RK Herojit</strong> &nbsp;|&nbsp; rkherojit@marutee.com &nbsp;|&nbsp; +65 9367 3504 &nbsp;|&nbsp;
+      196 Pantech Business Hub #07-20, Singapore 128384
+    </div>
+    <div class="copy">© 2026 Marutee Pte Ltd. Confidential.</div>
+  </div>
+
+</div><!-- end page 1 -->
+
+<!-- ═══════════════════ PAGE 2 ═══════════════════ -->
+<div class="page page-break" style="margin-top:20px;">
+
+  <div class="page2-hdr">
+    <div style="display:flex;align-items:center;">
+      <div class="brand2">MARUTEE</div>
+      <div class="title2">&nbsp;/&nbsp; CFD · Thermal · Mechanical — Capability Deep-Dive</div>
+    </div>
+    <div class="tagline">Where physics meets the product.</div>
+  </div>
+
+  <div class="p2-body">
+
+    <!-- CFD PILLARS -->
+    <div class="sec-title">Our Five CFD Pillars</div>
+    <div class="orange-line"></div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="pillar-top">Conjugate<br>Heat Transfer</div>
+        <div class="pillar-body">Locomotive bays, EV enclosures, industrial systems. Velocity &amp; temperature field mapping.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Electronics<br>Thermal</div>
+        <div class="pillar-body">PCB, ECU, heatsink optimisation. Junction-temp prediction &amp; vent redesign.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Volume<br>of Fluid</div>
+        <div class="pillar-body">Potting, void detection, air-entrapment studies for electronics assembly.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Moving<br>Reference Frame</div>
+        <div class="pillar-body">Pumps, fans, mixers — steady-state rotating flow analysis &amp; pump curve validation.</div>
+      </div>
+      <div class="pillar">
+        <div class="pillar-top">Phase Change<br>Evap / Cond.</div>
+        <div class="pillar-body">Refrigerant loops, BTMS circuits, moisture ingress &amp; condensation studies.</div>
+      </div>
+    </div>
+
+    <!-- SIMULATION TOOLS -->
+    <div class="sec-title">Simulation &amp; Design Tool Stack</div>
+    <div class="orange-line"></div>
+    <div class="tools-row">
+      <span class="tool-tag">ANSYS Fluent</span>
+      <span class="tool-tag">ANSYS Icepak</span>
+      <span class="tool-tag">Simcenter Star-CCM+</span>
+      <span class="tool-tag">OpenFOAM</span>
+      <span class="tool-tag">COMSOL Multiphysics</span>
+      <span class="tool-tag">CONVERGE</span>
+      <span class="tool-tag">MATLAB / Simulink</span>
+      <span class="tool-tag">ANSA / HyperMesh</span>
+      <span class="tool-tag">Battery Design Studio</span>
+      <span class="tool-tag">SolidWorks</span>
+      <span class="tool-tag">CATIA V5</span>
+      <span class="tool-tag">NX (Siemens)</span>
+      <span class="tool-tag">ANSYS Mechanical</span>
+      <span class="tool-tag">FloEFD</span>
+    </div>
+
+    <!-- CASE STUDIES + WHY MARUTEE -->
+    <div class="two-col">
+      <div>
+        <div class="sec-title">Case Studies</div>
+        <div class="orange-line"></div>
+
+        <!-- CASE 1 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">BMS / BMU Enclosure — EV Battery Pack</div>
+            <span class="case-tag">IP67 · Aluminium Die-Cast</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">Designing a compact, IP67-rated BMS/BMU enclosure for a battery pack PCBA within strict size and mounting constraints defined by the integration team. Required to survive drop, shock and vibration in an automotive engine-bay environment.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>BMS &amp; BMU unit design for battery pack PCBA with connector provisions</li>
+            <li>Industrial design for the enclosure — flush, compact form factor</li>
+            <li>IP67 rated ingress protection with gasket sealing design</li>
+            <li>Aluminium die-cast top cover &amp; sheet stamping bottom</li>
+            <li>Size and mount constraints per integration team specs</li>
+          </ul>
+          <div class="case-section-label">Key Deliverables</div>
+          <div class="case-deliverables">ID Concept Sketches · 3D CAD (Concept &amp; Detailed) · 2D Mfg. Drawings · Prototyping Support · DFM/DFA Reports · Drop &amp; Shock Test Reports</div>
+        </div>
+
+        <!-- CASE 2 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">Vehicle Control Unit (VCU) — Automotive Enclosure</div>
+            <span class="case-tag">IP67 · EMI/EMC · Engine-Bay</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">Engineering a thermally efficient aluminium casing for an engine-compartment VCU, capable of surviving shock, vibration and drop tests while meeting EMI/EMC requirements for automotive certification.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>Heat-dissipating casing with fin design &amp; thermal calculations</li>
+            <li>IP67 rated enclosure with multi-connector provisions</li>
+            <li>Engine-compartment mounting — shock, vibration &amp; drop compliance</li>
+            <li>Die casting design for aluminium with tool drafts &amp; parting lines</li>
+            <li>EMI/EMC lining design &amp; full conjugate heat transfer analysis</li>
+          </ul>
+          <div class="case-section-label">Key Deliverables</div>
+          <div class="case-deliverables">3D CAD · 2D Mfg. Drawings · Prototyping &amp; Testing · DFM/DFA · Structural Analysis (Shock/Vibe/Drop) · Thermal Reports</div>
+        </div>
+
+        <!-- CASE 3 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">Battery Module CFD — Thermal Management</div>
+            <span class="case-tag">BTMS · Transient CFD</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">Densely-packed cells with no existing validated thermal model. Customer faced hotspot risk that was unacceptable without prototype testing — Marutee was engaged to eliminate physical iterations through simulation.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>Rebuilt 3D domain from crude geometry — added vents &amp; thermal loads</li>
+            <li>Transient CFD runs at minimum and maximum fan speeds</li>
+            <li>Mesh-refined hot zones for accurate junction-temperature prediction</li>
+            <li>Parametric vent placement study to eliminate dead-flow zones</li>
+            <li>Fan-power vs. cooling effectiveness trade-off analysis</li>
+          </ul>
+          <div class="case-section-label">Outcome &amp; Deliverables</div>
+          <div class="case-deliverables">Full Temp Map + Hotspot Coordinates · Fan-Power Quantified · Vent Strategy Report · Design Recommendations — compressed customer design cycle by 6 weeks</div>
+        </div>
+
+        <!-- CASE 4 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">E-Motor Firmware — FOC Control Platform</div>
+            <span class="case-tag">SEG Automotive · AUTOSAR</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">SEG Automotive required firmware development for their Light Electric Mobility (LEM) motor platform — covering hub motors and mid-mount motors for e-2W and e-3W applications — with full CAN integration and bench-level validation.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>Field Oriented Control (FOC) algorithm development for PMSM/BLDC</li>
+            <li>CAN / AUTOSAR stack implementation and integration</li>
+            <li>Bootloader development and MCU programming (STM32 platform)</li>
+            <li>Bench validation — torque, speed, efficiency mapping</li>
+            <li>Integration testing with motor hardware and customer system</li>
+          </ul>
+          <div class="case-section-label">Key Deliverables</div>
+          <div class="case-deliverables">FOC Firmware Source · AUTOSAR Stack · Bootloader · Bench Test Reports · Integration Validation Report · Software Test Automation Scripts</div>
+        </div>
+
+        <!-- CASE 5 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">Outdoor EV Charging Station — Industrial Enclosure</div>
+            <span class="case-tag">IP55 · Sheet Metal · Wind Load</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">Designing a modular, weatherproof outdoor EV charging cabinet rated IP55, engineered to withstand wind and snow loads across multiple climate zones, with full thermal and structural analysis to avoid over-engineering.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>Modular sheet-metal outdoor cabinet with rigid internal frame</li>
+            <li>IP55 sealing: gaskets, metal paste &amp; louvred venting</li>
+            <li>Wind load, snow load &amp; door hinge structural calculations</li>
+            <li>Anchor bolt sizing and surface treatment specification</li>
+            <li>Internal routing design via SolidWorks + full thermal CFD</li>
+          </ul>
+          <div class="case-section-label">Key Deliverables</div>
+          <div class="case-deliverables">ID Sketches &amp; Renders · 3D CAD · 2D Drawings · DFM/DFA · Structural Analysis (Wind/Snow) · Thermal Reports · Anchor Calculations</div>
+        </div>
+
+        <!-- CASE 6 -->
+        <div class="case">
+          <div class="case-header">
+            <div class="case-title">ECU Thermal CFD — Junction Temperature Mapping</div>
+            <span class="case-tag">57–115°C · Power Electronics</span>
+          </div>
+          <div class="case-section-label">The Challenge</div>
+          <div class="case-challenge">An automotive ECU enclosure was experiencing thermal failures at high ambient temperatures. The customer needed accurate junction-temperature mapping and a vent redesign to eliminate hotspots without increasing enclosure size.</div>
+          <div class="case-section-label">Scope of Work</div>
+          <ul class="case-scope">
+            <li>Detailed PCB and component thermal model in ANSYS Icepak</li>
+            <li>Junction-temperature mapping across 57–115°C operating range</li>
+            <li>Heatsink geometry and fin optimisation for discrete power devices</li>
+            <li>Vent placement parametric study — natural vs. forced convection</li>
+            <li>Thermal interface material (TIM) selection and validation</li>
+          </ul>
+          <div class="case-section-label">Key Deliverables</div>
+          <div class="case-deliverables">Junction Temp Maps · Heatsink Optimisation Report · Vent Redesign CAD · TIM Specification · CFD Validation Report · Design Change Recommendations</div>
+        </div>
+
+      </div>
+
+      <!-- WHY MARUTEE -->
+      <div>
+        <div class="sec-title">Why Marutee</div>
+        <div class="orange-line"></div>
+
+        <div class="why-card">
+          <div class="why-title">Accelerate e-Mobility Innovation</div>
+          <div class="why-desc">Embedded software, CFD simulation and thermal expertise to fast-track drivetrain, BMS and enclosure R&amp;D — before the first prototype is cut. Eliminate costly physical iterations early.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-title">Scale R&amp;D Without Scaling Headcount</div>
+          <div class="why-desc">100+ automotive engineers available immediately — mechanical, software, CFD and validation — from concept to validated prototype without fixed overhead. Scale up or down as your programme evolves.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-title">India Cost, Global Quality Standards</div>
+          <div class="why-desc">40–50% engineering cost reduction vs. Singapore or European rates. IATF-aligned processes, ISO 26262 awareness, AUTOSAR-ready firmware teams and automotive-standard simulation workflows.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-title">Existing OEM Relationships — Proven</div>
+          <div class="why-desc">Trusted by Hyundai, Toyota, SEG Automotive, RESRG and Autoliv. We know the tools (Teamcenter, SAP, CATIA), the standards and the engineering culture of top-tier automotive programmes.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-title">Singapore Presence — Local Accountability</div>
+          <div class="why-desc">Office at Pantech Business Hub, Jurong. Onsite engineer deputation available at your facility. Walk-in access for design reviews while the India team delivers at offshore economics.</div>
+        </div>
+
+        <div class="why-card">
+          <div class="why-title">Bridge Design to Manufacturing Faster</div>
+          <div class="why-desc">Strong DFM/DFA and proto build capabilities compress the path from concept to scalable production — fewer iteration cycles, faster NPI, and manufacturing-ready outputs from day one.</div>
+        </div>
+
+        <!-- ENGAGEMENT MODELS inline in right col -->
+        <div style="margin-top:16px;">
+          <div class="sec-title">Engagement Models</div>
+          <div class="orange-line"></div>
+          <div class="eng-card" style="margin-bottom:8px;">
+            <div class="eng-hdr orange">Onsite Deputation</div>
+            <div class="eng-body">Marutee engineers embedded at your facility — fully integrated into your team, tools and processes. Available for Singapore-based deputation or international deployment. Ideal for NPI, validation and PLM support.</div>
+          </div>
+          <div class="eng-card">
+            <div class="eng-hdr blue">Time &amp; Material with Supervision</div>
+            <div class="eng-body">Flexible engineering capacity billed hourly or monthly retainer. Marutee's tech lead reviews deliverable quality and scales teams up or down as your programme evolves.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- INDUSTRIES -->
+    <div class="sec-title">Industries We Serve</div>
+    <div class="orange-line"></div>
+    <div class="ind-row">
+      <span class="ind-tag">Automotive / EV</span>
+      <span class="ind-tag">Battery / BTMS</span>
+      <span class="ind-tag">Aerospace</span>
+      <span class="ind-tag">Semiconductor</span>
+      <span class="ind-tag">Medical Device</span>
+      <span class="ind-tag">Oil &amp; Gas</span>
+      <span class="ind-tag">Home Appliances</span>
+      <span class="ind-tag">Power / Energy</span>
+      <span class="ind-tag">Industrial Automation</span>
+    </div>
+
+  </div>
+
+  <div class="p2-footer">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+      <div>
+        <div class="cta">Let's Talk — Most projects start with a 30-minute scoping call.</div>
+        <div class="cta-sub">We'll tell you exactly what's achievable before any commitment.</div>
+        <div class="contact-line">RK Herojit &nbsp;|&nbsp; rkherojit@marutee.com &nbsp;|&nbsp; +65 9367 3504 &nbsp;|&nbsp; www.marutee.com</div>
+        <div class="locs" style="margin-top:5px;">
+          196 Pantech Business Hub #07-20, Singapore 128384 &nbsp;·&nbsp;
+          Banaswadi, Bengaluru 560113, India &nbsp;·&nbsp;
+          Royal Oak, MI 48073, USA
+        </div>
+      </div>
+      <div style="text-align:right;font-size:9px;color:#4A6A8A;margin-top:4px;">
+        © 2026 Marutee Pte Ltd.<br>Confidential.
+      </div>
+    </div>
+  </div>
+
+</div><!-- end page 2 -->
+</body>
+</html>
